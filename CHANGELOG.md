@@ -1,3 +1,11 @@
+## P3D v1 support
+
+- Import automatically detects `P3D` version 1 and reads the classic single-mesh format.
+- Exporter adds a `P3D Version` option with Version 1 and Version 2.
+- Version 1 preserves the 18-byte header and the post-dimension byte when re-exporting an imported file.
+- Version 1 texture groups, UVs, material modes and embedded lights are preserved.
+- Multiple Blender mesh objects are flattened into the single geometry block required by P3D v1.
+
 # Changelog
 All notable changes to this project will be documented in this file.
 

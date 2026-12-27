@@ -249,9 +249,14 @@ def save_v1(operator, context, filepath='',
                 pol.p1 = base + tri.vertices[0]
                 pol.p2 = base + tri.vertices[1]
                 pol.p3 = base + tri.vertices[2]
-                pol.u1, pol.v1 = uv[loops[0]].uv
-                pol.u2, pol.v2 = uv[loops[1]].uv
-                pol.u3, pol.v3 = uv[loops[2]].uv
+                # Blender and P3D v1 use opposite vertical UV orientation.
+                # Flip V on export to make import/export exact inverses.
+                pol.u1, blender_v1 = uv[loops[0]].uv
+                pol.u2, blender_v2 = uv[loops[1]].uv
+                pol.u3, blender_v3 = uv[loops[2]].uv
+                pol.v1 = 1.0 - blender_v1
+                pol.v2 = 1.0 - blender_v2
+                pol.v3 = 1.0 - blender_v3
                 raw_polys.append(pol)
         finally:
             if used_temporary_mesh:

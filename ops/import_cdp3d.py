@@ -239,9 +239,16 @@ def create_meshes(p3d_model, col, use_edge_split_modifier, remove_doubles_distan
 
         for i in range(m.num_polys):
             faces.append([m.polys[i].p1, m.polys[i].p2, m.polys[i].p3])
-            uvs.append((m.polys[i].u1, m.polys[i].v1))
-            uvs.append((m.polys[i].u2, m.polys[i].v2))
-            uvs.append((m.polys[i].u3, m.polys[i].v3))
+            # P3D v1 stores the vertical UV coordinate in the opposite
+            # orientation to Blender. Keep v2 behavior unchanged.
+            if is_v1:
+                uvs.append((m.polys[i].u1, 1.0 - m.polys[i].v1))
+                uvs.append((m.polys[i].u2, 1.0 - m.polys[i].v2))
+                uvs.append((m.polys[i].u3, 1.0 - m.polys[i].v3))
+            else:
+                uvs.append((m.polys[i].u1, m.polys[i].v1))
+                uvs.append((m.polys[i].u2, m.polys[i].v2))
+                uvs.append((m.polys[i].u3, m.polys[i].v3))
 
         if is_v1:
             converted_vertices = []
